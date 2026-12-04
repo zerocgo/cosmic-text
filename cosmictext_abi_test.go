@@ -30,8 +30,8 @@ func TestGeneratedABIContract(t *testing.T) {
 	}
 
 	layouts := lib.PodLayouts()
-	if len(layouts) != 3 {
-		t.Fatalf("pod layout count = %d, want 3", len(layouts))
+	if len(layouts) != 5 {
+		t.Fatalf("pod layout count = %d, want 5", len(layouts))
 	}
 	{
 		var v Metrics
@@ -59,6 +59,27 @@ func TestGeneratedABIContract(t *testing.T) {
 			{Name: "g", Offset: unsafe.Offsetof(v.G)},
 			{Name: "b", Offset: unsafe.Offsetof(v.B)},
 			{Name: "a", Offset: unsafe.Offsetof(v.A)},
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	{
+		var v CursorHit
+		if err := scarf.VerifyPodLayout(layouts[3], "CursorHit", unsafe.Sizeof(v), unsafe.Alignof(v), []scarf.ExpectedFieldOffset{
+			{Name: "line", Offset: unsafe.Offsetof(v.Line)},
+			{Name: "index", Offset: unsafe.Offsetof(v.Index)},
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	{
+		var v LineLayout
+		if err := scarf.VerifyPodLayout(layouts[4], "LineLayout", unsafe.Sizeof(v), unsafe.Alignof(v), []scarf.ExpectedFieldOffset{
+			{Name: "line_index", Offset: unsafe.Offsetof(v.LineIndex)},
+			{Name: "line_y", Offset: unsafe.Offsetof(v.LineY)},
+			{Name: "line_top", Offset: unsafe.Offsetof(v.LineTop)},
+			{Name: "line_height", Offset: unsafe.Offsetof(v.LineHeight)},
+			{Name: "width", Offset: unsafe.Offsetof(v.Width)},
 		}); err != nil {
 			t.Fatal(err)
 		}
