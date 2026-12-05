@@ -77,6 +77,16 @@ for _, g := range buf.ShapedGlyphs(fs) {
 
 One-shot convenience methods (`fs.Measure`, `fs.LayoutGlyphs`, `fs.RenderImage`, `fs.RenderRgba`, `fs.RenderRgbaInto`) are also available for quick rendering.
 
+#### Benchmarks
+
+Measured on Linux `amd64` (Ryzen 7 PRO 8840HS, Go 1.27.3 `CGO_ENABLED=0`, release `cdylib` with `lto = "fat"`, reproducible via `just bench`):
+
+| Workload | Time/op | Go Heap Allocs |
+| --- | ---: | ---: |
+| Multi-line paragraph `Measure` (480 px wrap) | `162 µs` | `0 B` (`0 allocs`) |
+| Persistent `TextBuffer` (`SetText` + `Shape` + `Measure`) | `157 µs` | `0 B` (`0 allocs`) |
+| `TextBuffer.RenderRgbaInto` (512x256) | `135 µs` | `0 B` (`0 allocs`) |
+
 ### License
 
 [MIT](LICENSE). Made by [Ray](https://github.com/so1ve) & [Ekesti Labs](https://github.com/ekesti) with ♥️
